@@ -1,0 +1,45 @@
+{
+  "name": "@ts-maintenance-tasks/adapter-drizzle-pg",
+  "version": "0.0.1",
+  "description": "Drizzle ORM PostgreSQL storage adapter for TypeScript maintenance tasks",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "import": "./dist/schema.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun run build:js && bun run build:types",
+    "build:js": "bun build ./src/index.ts --outdir ./dist --format esm",
+    "build:types": "tsc --declaration --emitDeclarationOnly --outDir ./dist",
+    "test": "bun test",
+    "type-check": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@ts-maintenance-tasks/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "drizzle-orm": ">=0.30.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "drizzle-orm": "^0.38.3",
+    "typescript": "^5.9.3"
+  }
+}

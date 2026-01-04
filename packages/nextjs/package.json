@@ -1,0 +1,52 @@
+{
+  "name": "@ts-maintenance-tasks/nextjs",
+  "version": "0.1.0",
+  "description": "Next.js integration for TypeScript maintenance tasks",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/lib/server.ts",
+    "./actions": "./src/lib/actions.ts",
+    "./ui": "./src/components/ui/index.ts",
+    "./tailwind": "./src/lib/tailwind-preset.ts"
+  },
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target node",
+    "test": "bun test",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ts-maintenance-tasks/core": "workspace:*",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.2.0",
+    "next-themes": "^0.2.1",
+    "lucide-react": "^0.307.0",
+    "@radix-ui/react-slot": "^1.0.2",
+    "@radix-ui/react-select": "^2.0.0",
+    "@radix-ui/react-switch": "^1.0.3",
+    "@radix-ui/react-progress": "^1.0.3",
+    "@radix-ui/react-separator": "^1.0.3",
+    "@radix-ui/react-label": "^2.0.2",
+    "@radix-ui/react-tabs": "^1.0.4",
+    "@radix-ui/react-toast": "^1.1.5",
+    "class-variance-authority": "^0.7.0",
+    "zod-to-json-schema": "^3.24.0"
+  },
+  "peerDependencies": {
+    "next": ">=14.0.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "next": "^15.1.3",
+    "typescript": "^5.9.3",
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.33"
+  }
+}

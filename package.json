@@ -1,0 +1,30 @@
+{
+  "name": "ts-maintenance-tasks",
+  "version": "0.1.0",
+  "description": "A Bun monorepo for TypeScript maintenance tasks and utilities",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "examples/*",
+    "tests"
+  ],
+  "scripts": {
+    "build": "bun run build:packages",
+    "build:packages": "for dir in packages/*/; do (cd \"$dir\" && bun run build 2>/dev/null || true); done",
+    "test": "vitest run",
+    "test:unit": "bun test packages/core",
+    "test:integration": "cd tests && npm run test:integration",
+    "test:integration:sqlite": "cd tests && vitest run adapters/sqlite.test.ts",
+    "test:integration:postgres": "cd tests && npm run docker:up && vitest run adapters/postgres.test.ts; npm run docker:down",
+    "test:integration:mysql": "cd tests && npm run docker:up && vitest run adapters/mysql.test.ts; npm run docker:down",
+    "lint": "bun run type-check",
+    "typecheck": "tsc --noEmit",
+    "dev": "bun run index.ts",
+    "clean": "find . -type d -name dist -exec rm -rf {} + 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  }
+}

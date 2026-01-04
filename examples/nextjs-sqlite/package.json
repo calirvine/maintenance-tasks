@@ -1,0 +1,44 @@
+{
+  "name": "nextjs-sqlite-example",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx src/db/seed.ts",
+    "db:reset": "rm -f sqlite.db sqlite.db-shm sqlite.db-wal && npm run db:push && npm run db:seed",
+    "setup": "npm install && npm run db:generate && npm run db:push && npm run db:seed"
+  },
+  "dependencies": {
+    "@ts-maintenance-tasks/adapter-drizzle-sqlite": "workspace:*",
+    "@ts-maintenance-tasks/core": "workspace:*",
+    "@ts-maintenance-tasks/nextjs": "workspace:*",
+    "better-sqlite3": "^11.5.0",
+    "drizzle-orm": "^0.36.4",
+    "lucide-react": "^0.307.0",
+    "next": "^15.1.3",
+    "next-themes": "^0.4.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.2",
+    "autoprefixer": "^10.4.16",
+    "drizzle-kit": "^0.30.1",
+    "postcss": "^8.4.33",
+    "tailwindcss": "^3.4.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
+

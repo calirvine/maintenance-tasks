@@ -1,0 +1,31 @@
+{
+  "name": "@ts-maintenance-tasks/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:sqlite": "vitest run adapters/sqlite.test.ts",
+    "test:postgres": "vitest run adapters/postgres.test.ts",
+    "test:mysql": "vitest run adapters/mysql.test.ts",
+    "docker:up": "docker compose up -d --wait",
+    "docker:down": "docker compose down -v",
+    "test:integration": "npm run docker:up && npm run test; npm run docker:down"
+  },
+  "devDependencies": {
+    "@effect/vitest": "^0.16.0",
+    "@ts-maintenance-tasks/adapter-drizzle-mysql": "workspace:*",
+    "@ts-maintenance-tasks/adapter-drizzle-pg": "workspace:*",
+    "@ts-maintenance-tasks/adapter-drizzle-sqlite": "workspace:*",
+    "@ts-maintenance-tasks/core": "workspace:*",
+    "better-sqlite3": "^11.7.0",
+    "@types/better-sqlite3": "^7.6.12",
+    "drizzle-orm": "^0.38.3",
+    "effect": "^3.12.5",
+    "mysql2": "^3.12.0",
+    "postgres": "^3.4.5",
+    "vitest": "^2.1.8",
+    "zod": "^3.24.1"
+  }
+}
